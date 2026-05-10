@@ -8,6 +8,7 @@ void init_cpu(CPU *cpu)
     memset(cpu, 0, sizeof(CPU));
     cpu->PC = CODE_START;
     cpu->SP = STACK_START;
+    
     cpu->running = true;
 }
 
@@ -49,7 +50,45 @@ void cycle(CPU *cpu)
         uint8_t X = (opcode & 0x0F00) >> 8;
         if (X >= MAX_REGISTER)
             break;
-        cpu->V[X] = cpu->ram[cpu->IR]; // lit RAM à l'adresse IR
+        cpu->V[X] = cpu->ram[cpu->IR];
+        cpu->PC += 2;
+        break;
+    }
+
+    case ADD:
+    {
+        uint8_t X = (opcode & 0x0F00) >> 8;
+        uint8_t NN = (opcode & 0x00FF);
+        if (X >= MAX_REGISTER)
+        {
+            printf("ERROR: invalid register V%d\n", X);
+            break;
+        }
+        cpu->V[X] += NN;
+        cpu->PC += 2;
+        break;
+    }
+
+    case ADD_REG:
+    {
+        uint8_t X = (opcode & 0x0F00) >> 8;
+        uint8_t Y = (opcode & 0x00F0) >> 4;
+        if (X >= MAX_REGISTER || Y >= MAX_REGISTER)
+        {
+            printf("ERROR: invalid register V%d or V%d\n", X, Y);
+            break;
+        }
+        cpu->V[X] += cpu->V[Y];
+        cpu->PC += 2;
+        break;
+    }
+
+    case ADD_MEM:
+    {
+        uint8_t X = (opcode & 0x0F00) >> 8;
+        if (X >= MAX_REGISTER)
+            break;
+        cpu->V[X] += cpu->ram[cpu->IR];
         cpu->PC += 2;
         break;
     }
@@ -73,3 +112,5 @@ void cycle(CPU *cpu)
         break;
     }
 }
+
+

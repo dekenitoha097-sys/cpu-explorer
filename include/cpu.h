@@ -26,7 +26,7 @@ typedef struct
     uint16_t SP;
     uint16_t IR;
 
-    uint8_t V[MAX_REGISTER];
+    uint16_t V[MAX_REGISTER];
 
     uint8_t ram[MAX_RAM];
     uint8_t ZF; 
