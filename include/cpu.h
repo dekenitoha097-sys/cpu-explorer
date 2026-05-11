@@ -2,19 +2,19 @@
 #define CPU_H
 
 #define MAX_RAM 4096
-#define MAX_REGISTER 8
+#define MAX_REGISTER 4
 
-#define DATA_START 0x0000
-#define DATA_SIZE 1024
-#define DATA_END (DATA_START + DATA_END -1)
+#define DATA_START   0x0000
+#define DATA_SIZE    1024
+#define DATA_END     (DATA_START + DATA_SIZE - 1)
 
-#define CODE_START 0x0400
-#define CODE_SIZE  2048
-#define CODE_END   (CODE_START + CODE_SIZE - 1)
+#define CODE_START   0x0400
+#define CODE_SIZE    2048
+#define CODE_END     (CODE_START + CODE_SIZE - 1)
 
-#define STACK_START 0x0C00
-#define STACK_SIZE  1024
-#define STACK_END   (STACK_START + STACK_SIZE - 1)
+#define STACK_START  0x0C00
+#define STACK_SIZE   1024
+#define STACK_END    (STACK_START + STACK_SIZE - 1)
 #define STACK_TOP STACK_END
 
 #include <stdint.h>

@@ -11,12 +11,7 @@ enum ISA
     ADD_REG = 0x5000,
     ADD_MEM = 0x6000,
     SUB     = 0x7000,
-
     LOAD_IR = 0xA000,
 };
 
 #endif
-
-/*
-git commit -m "ISA continue : ADD instruction" -m "add ADD instrucctions "
-*/
