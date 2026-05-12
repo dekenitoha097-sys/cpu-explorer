@@ -22,6 +22,14 @@ void cycle(CPU *cpu)
     case MOV:
         mov(cpu, opcode);
         break;
+    
+    case ADD:
+        add(cpu, opcode);
+        break;
+
+    case HALT:
+        cpu->running = false;
+        break;
 
     default:
         printf("UNKNOWN OPCODE: 0x%04X\n", opcode);
