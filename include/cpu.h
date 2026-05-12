@@ -26,11 +26,11 @@ typedef struct
     uint16_t SP;
     uint16_t IR;
 
-    uint16_t V[MAX_REGISTER];
+    int16_t V[MAX_REGISTER];
 
     uint8_t ram[MAX_RAM];
     uint8_t ZF; 
-    uint8_t CF; 
+    uint8_t CF;
 
     bool running;
 

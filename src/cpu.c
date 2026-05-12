@@ -26,6 +26,17 @@ void cycle(CPU *cpu)
     case ADD:
         add(cpu, opcode);
         break;
+    
+    case SUB:
+        sub(cpu, opcode);
+        break;
+    
+    case MUL:
+        mul(cpu, opcode);
+        break;
+    case DIV:
+        div(cpu, opcode);
+        break;
 
     case HALT:
         cpu->running = false;
