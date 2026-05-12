@@ -8,18 +8,19 @@ int main()
 
     cpu.ram[0] = 200;
 
-    cpu.ram[CODE_START + 0] = 0x10;
-    cpu.ram[CODE_START + 1] = 100;
+    cpu.ram[CODE_START + 0] = 0x20;
+    cpu.ram[CODE_START + 1] = 5;
 
-    cpu.ram[CODE_START  + 2] = 0x15;
-    cpu.ram[CODE_START + 3] = 0x00;
+    cpu.ram[CODE_START + 2] = 0x21;
+    cpu.ram[CODE_START + 3] = 10;
 
-    cpu.ram[CODE_START + 4] = 0x1A;
-    cpu.ram[CODE_START + 5] = 0x00;
+    cpu.ram[CODE_START + 4] = 0x26;
+    cpu.ram[CODE_START + 5] = 1;
 
-    cpu.ram[CODE_START + 6] = 0x00;
-    cpu.ram[CODE_START + 7] = 0x00;           
+    cpu.ram[CODE_START + 10] = 0x00;
+    cpu.ram[CODE_START + 11] = 0x00;
 
+    
     while (cpu.running)
     {
         cycle(&cpu);
@@ -33,7 +34,3 @@ int main()
 
     return 0;
 }
-
-/*
-    git commit -m "reecriture de isa" -m " avant linstruction mov avait 3 opcode different mais j'ai optimieser avec des sous code"
-*/
