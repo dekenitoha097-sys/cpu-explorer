@@ -6,16 +6,22 @@ int main()
     CPU cpu;
     init_cpu(&cpu);
 
-    cpu.ram[0] = -3;
+    cpu.ram[0] = 19;
+    cpu.ram[1] = 10;
 
+    
 
     cpu.ram[CODE_START + 0] = 0x10;
     cpu.ram[CODE_START + 1] = 5;
 
     cpu.ram[CODE_START + 2] = 0x30;
     cpu.ram[CODE_START + 3] = 9;
-
+   
+   cpu.ram[CODE_START + 4] = 0x11;
+   cpu.ram[CODE_START + 5] = 244;
     
+   cpu.ram[CODE_START + 6] = 0xC;
+   cpu.ram[CODE_START + 7] = 0;
 
     cpu.ram[CODE_START + 10] = 0x00;
     cpu.ram[CODE_START + 11] = 0x00;
@@ -37,3 +43,7 @@ int main()
     return 0;
 }
 
+
+/*
+git commit -m "ajout des instruction sub mul et div" -m  "dfdfjif fgifguifigufg"
+*/
