@@ -10,5 +10,6 @@ void add(CPU *cpu, uint16_t opcode);
 void sub(CPU *cpu, uint16_t opcode);
 void mul(CPU *cpu, uint16_t opcode);
 void div(CPU *cpu, uint16_t opcode);
+void load_ir(CPU *cpu, uint16_t opcode);
 
 #endif

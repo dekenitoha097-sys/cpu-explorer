@@ -17,6 +17,12 @@ void cycle(CPU *cpu)
 {
     uint16_t opcode = (cpu->ram[cpu->PC] << 8) | cpu->ram[cpu->PC + 1];
 
+    if (opcode == HALT)
+    {
+        cpu->running = false;
+        return;
+    }
+
     switch (opcode & 0xF000)
     {
     case MOV:
@@ -38,8 +44,8 @@ void cycle(CPU *cpu)
         div(cpu, opcode);
         break;
 
-    case HALT:
-        cpu->running = false;
+    case LOAD_IR:
+        load_ir(cpu, opcode);
         break;
 
     default:

@@ -26,15 +26,12 @@ void mov(CPU *cpu, uint16_t opcode)
         uint8_t dest = X - 0x8;
 
         cpu->V[dest] = cpu->ram[NN];
-    }else if(X >= 0xC && X <=
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 0xF){
-	// MOV memoire, registre
-	uint8_t dest = X - 0xC;
-
-	cpu->ram[NN] = cpu->V[dest];
     }
-    else{
-        printf("Mov instruction invalide \n");
+    else
+    {
+        // MOV memoire, registre
+        uint8_t dest = X - 0xC;
+        cpu->ram[NN] = cpu->V[dest];
     }
 
     cpu->PC += 2;
@@ -63,8 +60,12 @@ void add(CPU *cpu, uint16_t opcode){
         uint8_t dest = X - 0x8;
 
         cpu->V[dest] += cpu->ram[NN];
-    }else{
-        printf("Mov instruction invalide \n");
+    }
+    else
+    {
+        printf("Invalid ADD instruction\n");
+        cpu->running = false;
+        return;
     }
     cpu->PC += 2;
 }
@@ -97,6 +98,8 @@ void sub(CPU *cpu, uint16_t opcode)
     else
     {
         printf("Invalid SUB instruction\n");
+        cpu->running = false;
+        return;
     }
 
     cpu->PC += 2;
@@ -130,6 +133,8 @@ void mul(CPU *cpu, uint16_t opcode)
     else
     {
         printf("Invalid MUL instruction\n");
+        cpu->running = false;
+        return;
     }
 
     cpu->PC += 2;
@@ -187,7 +192,15 @@ void div(CPU *cpu, uint16_t opcode)
     else
     {
         printf("Invalid DIV instruction\n");
+        cpu->running = false;
+        return;
     }
 
+    cpu->PC += 2;
+}
+
+void load_ir(CPU *cpu, uint16_t opcode)
+{
+    cpu->IR = opcode & 0x0FFF;
     cpu->PC += 2;
 }
